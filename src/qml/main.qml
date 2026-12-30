@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
+import org.kde.simplemdviewer 1.0
 
 Kirigami.ApplicationWindow {
     id: root
@@ -20,6 +21,12 @@ Kirigami.ApplicationWindow {
 
         Kirigami.Page {
             title: qsTr("Markdown Viewer")
+
+            MdConverter {
+                id: mdconverter
+
+                sourceText: sourceArea.text
+            }
 
             ColumnLayout {
                 anchors {
@@ -42,7 +49,7 @@ Kirigami.ApplicationWindow {
                     Controls.Button {
                         text: qsTr("Format")
 
-                        onClicked: formattedText.text = sourceArea.text
+                        onClicked: formattedText.text = mdconverter.mdFormat()
                     }
 
                     Controls.Button {
